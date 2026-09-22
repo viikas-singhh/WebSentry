@@ -1,0 +1,1 @@
+"""SECORA Scanner package."""

@@ -1,0 +1,64 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: secora-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-secora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secora_password}
+      POSTGRES_DB: ${POSTGRES_DB:-secora}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-secora} -d ${POSTGRES_DB:-secora}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  scanner:
+    build:
+      context: ./services/scanner
+      dockerfile: Dockerfile
+    container_name: secora-scanner
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      SCANNER_HOST: "0.0.0.0"
+      SCANNER_PORT: 8000
+      SECORA_ALLOW_PRIVATE_TARGETS: ${SECORA_ALLOW_PRIVATE_TARGETS:-false}
+      SECORA_SCAN_TIMEOUT: ${SECORA_SCAN_TIMEOUT:-8.0}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      - postgres
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: secora-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://secora:secora_password@postgres:5432/secora?schema=public}
+      SCANNER_API_URL: ${SCANNER_API_URL:-http://scanner:8000}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      SECORA_ALLOW_PRIVATE_TARGETS: ${SECORA_ALLOW_PRIVATE_TARGETS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      scanner:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+    driver: local

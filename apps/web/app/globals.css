@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────
+   Red Broadcast Design System
+   Content-first design system with Broadcast Red (#FF0000),
+   Link Blue (#065FD4), clean surfaces (#FFFFFF, #F2F2F2),
+   and Roboto typography.
+   ─────────────────────────────────────────────── */
+
+:root {
+  /* Red Broadcast Base Palette */
+  --rb-primary: #FF0000;
+  --rb-primary-hover: #CC0000;
+  --rb-secondary: #065FD4;
+  --rb-neutral: #606060;
+  --rb-bg: #FFFFFF;
+  --rb-surface: #F2F2F2;
+  --rb-surface-hover: #E8E8E8;
+  --rb-text-primary: #0F0F0F;
+  --rb-text-secondary: #606060;
+  --rb-border: #E5E5E5;
+  --rb-success: #2BA640;
+  --rb-warning: #FB8C00;
+  --rb-error: #FF0000;
+
+  /* Mapped WebSentry Variables */
+  --ws-bg-root: #FFFFFF;
+  --ws-bg-raised: #FFFFFF;
+  --ws-bg-surface: #F2F2F2;
+  --ws-bg-hover: #E8E8E8;
+  --ws-bg-active: #E0E0E0;
+  --ws-bg-input: #F2F2F2;
+
+  --ws-border-subtle: #EEEEEE;
+  --ws-border-default: #E5E5E5;
+  --ws-border-strong: #D0D0D0;
+
+  --ws-text-primary: #0F0F0F;
+  --ws-text-secondary: #606060;
+  --ws-text-tertiary: #909090;
+  --ws-text-quaternary: #B0B0B0;
+
+  --ws-accent: #FF0000;
+  --ws-accent-hover: #CC0000;
+  --ws-accent-muted: rgba(255, 0, 0, 0.08);
+  --ws-accent-border: rgba(255, 0, 0, 0.2);
+
+  --ws-link: #065FD4;
+  --ws-link-hover: #0047AB;
+
+  --ws-success: #2BA640;
+  --ws-success-muted: rgba(43, 166, 64, 0.08);
+  --ws-success-border: rgba(43, 166, 64, 0.2);
+
+  --ws-warning: #FB8C00;
+  --ws-warning-muted: rgba(251, 140, 0, 0.08);
+  --ws-warning-border: rgba(251, 140, 0, 0.2);
+
+  --ws-error: #FF0000;
+  --ws-error-muted: rgba(255, 0, 0, 0.08);
+  --ws-error-border: rgba(255, 0, 0, 0.2);
+
+  --ws-info: #065FD4;
+  --ws-info-muted: rgba(6, 95, 212, 0.08);
+  --ws-info-border: rgba(6, 95, 212, 0.2);
+}
+
+/* ── Global Reset ────────────────────────────── */
+body {
+  color: var(--ws-text-primary);
+  background-color: var(--ws-bg-root);
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+::selection {
+  background-color: rgba(255, 0, 0, 0.15);
+  color: #0F0F0F;
+}
+
+/* ── Elevation & Card System ─────────────────── */
+.ws-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ws-border-default);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ws-card-interactive {
+  background: #FFFFFF;
+  border: 1px solid var(--ws-border-default);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+}
+
+.ws-card-interactive:hover {
+  border-color: var(--ws-border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Button System (Red Broadcast Specification) ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  height: 36px;
+  border-radius: 9999px;
+  padding: 0 1rem;
+  color: #FFFFFF;
+  background: #0F0F0F;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #272727;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Broadcast Red CTA Button */
+.btn-broadcast {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  height: 36px;
+  border-radius: 9999px;
+  padding: 0 1.25rem;
+  color: #FFFFFF;
+  background: var(--rb-primary);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-broadcast:hover {
+  background: var(--rb-primary-hover);
+}
+
+.btn-broadcast:active {
+  transform: scale(0.98);
+}
+
+.btn-broadcast:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  height: 36px;
+  border-radius: 9999px;
+  padding: 0 1rem;
+  color: #0F0F0F;
+  background: #FFFFFF;
+  border: 1px solid var(--ws-border-default);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--ws-bg-surface);
+  border-color: var(--ws-border-strong);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  height: 36px;
+  border-radius: 9999px;
+  padding: 0 0.875rem;
+  color: var(--ws-text-secondary);
+  background: transparent;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--ws-bg-surface);
+  color: #0F0F0F;
+}
+
+/* ── Chips (Red Broadcast Specification) ────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background: var(--rb-surface);
+  color: #0F0F0F;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.375rem 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--rb-surface-hover);
+}
+
+.chip-selected {
+  background: #0F0F0F !important;
+  color: #FFFFFF !important;
+}
+
+/* ── Typography & Links ────────────────────────── */
+a.link-blue {
+  color: var(--rb-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a.link-blue:hover {
+  text-decoration: underline;
+  color: #0047AB;
+}
+
+.ws-mono {
+  font-family: "Roboto Mono", monospace;
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F9F9F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CCCCCC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #AAAAAA;
+}

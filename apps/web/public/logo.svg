@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Top Broadcast Radar Arcs -->
+  <!-- Outer Arc -->
+  <path d="M 22 38 A 34 34 0 0 1 78 38" stroke="#FF0000" stroke-width="4.5" stroke-linecap="round" fill="none" />
+  <!-- Middle Arc -->
+  <path d="M 31 38 A 22 22 0 0 1 69 38" stroke="#FF0000" stroke-width="4.5" stroke-linecap="round" fill="none" />
+  <!-- Core Pulse Arc -->
+  <path d="M 40 38 A 11 11 0 0 1 60 38" stroke="#FF0000" stroke-width="4" stroke-linecap="round" fill="none" />
+
+  <!-- Shield Outer Geometry -->
+  <path d="M 50 34 L 75 42 C 75 66 50 86 50 86 C 50 86 25 66 25 42 Z" 
+        stroke="#0F0F0F" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" fill="#FFFFFF" />
+
+  <!-- Inner Faceted Sentry Geometry (Emblem 'W' and 'S') -->
+  <path d="M 50 34 V 78" stroke="#0F0F0F" stroke-width="3" stroke-linecap="round" />
+  <path d="M 33 46 L 43 65 L 50 56 L 57 65 L 67 46" 
+        stroke="#FF0000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Central Pulse Dot -->
+  <circle cx="50" cy="22" r="2.5" fill="#FF0000" />
+</svg>

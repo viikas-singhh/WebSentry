@@ -1,0 +1,86 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Target {
+  id            String   @id @default(uuid())
+  url           String
+  normalizedUrl String
+  hostname      String
+  scheme        String
+  createdAt     DateTime @default(now())
+  scans         Scan[]
+
+  @@index([hostname])
+}
+
+model Scan {
+  id           String        @id @default(uuid())
+  targetId     String
+  target       Target        @relation(fields: [targetId], references: [id], onDelete: Cascade)
+  status       String        @default("QUEUED")
+  scanProfile  String        @default("basic")
+  environment  String        @default("Production")
+  startedAt    DateTime?
+  completedAt  DateTime?
+  errorMessage String?
+  createdAt    DateTime      @default(now())
+  checkResults CheckResult[]
+  findings     Finding[]
+
+  @@index([targetId])
+  @@index([status])
+}
+
+model CheckResult {
+  id              String   @id @default(uuid())
+  scanId          String
+  scan            Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  checkId         String
+  checkName       String
+  category        String
+  status          String   @default("PASS")
+  severity        String?
+  confidence      String?
+  affectedUrl     String
+  summary         String
+  evidence        String?
+  remediation     String?
+  references      String?
+  executionTimeMs Int      @default(0)
+  errorMessage    String?
+  createdAt       DateTime @default(now())
+
+  @@index([scanId])
+  @@index([checkId])
+}
+
+model Finding {
+  id          String   @id @default(uuid())
+  scanId      String
+  scan        Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  checkId     String
+  title       String
+  category    String
+  severity    String
+  confidence  String
+  status      String   @default("OPEN")
+  affectedUrl String
+  description String
+  impact      String
+  evidence    String
+  remediation String
+  references  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([scanId])
+  @@index([severity])
+  @@index([status])
+  @@index([category])
+}
